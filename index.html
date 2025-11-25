@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto Educativo Excelencia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        main {
+            margin-top: 80px;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+            margin-top: 0;
+        }
+
+        .hero h2 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .valores-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .valor-item {
+            background: white;
+            padding: 1.5rem;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .valor-item h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .docentes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .docente {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .docente-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .matriculas-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .matriculas-info h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .matriculas-info ul {
+            list-style-position: inside;
+            margin: 1rem 0;
+            color: #666;
+        }
+
+        .matriculas-info li {
+            margin: 0.5rem 0;
+            padding-left: 1rem;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .contacto-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contacto-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contacto-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .contacto-card h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #667eea;
+                padding: 1rem;
+                gap: 0;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav a {
+                display: block;
+                padding: 1rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <h1>🎓 Instituto Excelencia</h1>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav>
+                <ul id="menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#institucion">Institución</a></li>
+                    <li><a href="#mision-vision">Misión y Visión</a></li>
+                    <li><a href="#valores">Valores</a></li>
+                    <li><a href="#docentes">Docentes</a></li>
+                    <li><a href="#matriculas">Matrículas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <h2>Formando el Futuro con Excelencia</h2>
+            <p>Educación de calidad para el desarrollo integral de nuestros estudiantes</p>
+        </section>
+
+        <section id="institucion">
+            <h2>Nuestra Institución</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>📚 Historia</h3>
+                    <p>Fundada en 1985, nuestra institución ha sido líder en educación de calidad, comprometida con la formación integral de miles de estudiantes a lo largo de más de 35 años de trayectoria.</p>
+                </div>
+                <div class="card">
+                    <h3>🏆 Reconocimientos</h3>
+                    <p>Hemos sido galardonados con múltiples premios por excelencia académica, innovación educativa y compromiso con la comunidad.</p>
+                </div>
+                <div class="card">
+                    <h3>🌟 Instalaciones</h3>
+                    <p>Contamos con modernas instalaciones equipadas con tecnología de punta, laboratorios, biblioteca digital, áreas deportivas y espacios recreativos.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="mision-vision">
+            <h2>Misión y Visión</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>🎯 Misión</h3>
+                    <p>Proporcionar educación de alta calidad que forme ciudadanos íntegros, críticos y creativos, capaces de transformar positivamente su entorno social, mediante procesos pedagógicos innovadores y un ambiente de respeto y colaboración.</p>
+                </div>
+                <div class="card">
+                    <h3>🔭 Visión</h3>
+                    <p>Ser reconocidos como una institución líder en excelencia educativa a nivel nacional, destacando por la formación integral de nuestros estudiantes, la innovación pedagógica y el compromiso con el desarrollo sostenible de la comunidad.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="valores">
+            <h2>Nuestros Valores</h2>
+            <div class="valores-list">
+                <div class="valor-item">
+                    <h4>💪 Excelencia</h4>
+                    <p>Buscamos la mejora continua en todos nuestros procesos educativos.</p>
+                </div>
+                <div class="valor-item">
+                    <h4>🤝 Respeto</h4>
+                    <p>Valoramos la diversidad y promovemos la convivencia armónica.</p>
+                </div>
+                <div class="valor-item">
+                    <h4>❤️ Integridad</h4>
+                    <p>Actuamos con honestidad y coherencia en todas nuestras acciones.</p>
+                </div>
+                <div class="valor-item">
+                    <h4>🌱 Responsabilidad</h4>
+                    <p>Fomentamos el compromiso con el aprendizaje y la comunidad.</p>
+                </div>
+                <div class="valor-item">
+                    <h4>💡 Innovación</h4>
+                    <p>Implementamos metodologías creativas y tecnología educativa.</p>
+                </div>
+                <div class="valor-item">
+                    <h4>🌍 Solidaridad</h4>
+                    <p>Promovemos el servicio a los demás y la construcción de una sociedad más justa.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="docentes">
+            <h2>Nuestro Equipo Docente</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Profesionales altamente calificados comprometidos con la excelencia educativa</p>
+            <div class="docentes-grid">
+                <div class="docente">
+                    <div class="docente-avatar">AM</div>
+                    <h3>Ana María González</h3>
+                    <p><strong>Directora Académica</strong></p>
+                    <p>Magíster en Educación, 20 años de experiencia</p>
+                </div>
+                <div class="docente">
+                    <div class="docente-avatar">CR</div>
+                    <h3>Carlos Rodríguez</h3>
+                    <p><strong>Coordinador de Matemáticas</strong></p>
+                    <p>Licenciado en Matemáticas, especialista en pedagogía</p>
+                </div>
+                <div class="docente">
+                    <div class="docente-avatar">LP</div>
+                    <h3>Laura Pérez</h3>
+                    <p><strong>Docente de Lengua</strong></p>
+                    <p>Magíster en Literatura, 15 años de trayectoria</p>
+                </div>
+                <div class="docente">
+                    <div class="docente-avatar">JM</div>
+                    <h3>Jorge Martínez</h3>
+                    <p><strong>Docente de Ciencias</strong></p>
+                    <p>Biólogo, especialista en educación ambiental</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="matriculas">
+            <h2>Proceso de Matrículas</h2>
+            <div class="matriculas-info">
+                <h3>📋 Requisitos para la Matrícula</h3>
+                <ul>
+                    <li>Certificado de nacimiento original</li>
+                    <li>Fotocopia del documento de identidad del estudiante y padres</li>
+                    <li>Certificados de notas del último grado cursado</li>
+                    <li>Certificado de paz y salvo de la institución anterior</li>
+                    <li>Carnet de vacunación actualizado</li>
+                    <li>3 fotos tamaño carnet</li>
+                    <li>Certificado médico reciente</li>
+                </ul>
+
+                <h3 style="margin-top: 2rem;">📅 Fechas Importantes</h3>
+                <ul>
+                    <li><strong>Inscripciones:</strong> Enero 15 - Febrero 28</li>
+                    <li><strong>Entrevistas:</strong> Febrero 15 - Marzo 15</li>
+                    <li><strong>Matrículas:</strong> Marzo 1 - Marzo 30</li>
+                    <li><strong>Inicio de clases:</strong> Abril 5</li>
+                </ul>
+
+                <h3 style="margin-top: 2rem;">💰 Información de Pagos</h3>
+                <p>Ofrecemos diferentes planes de pago y descuentos por pronto pago. Para más información sobre costos y facilidades de pago, contáctenos.</p>
+
+                <a href="#contacto" class="btn-primary">Solicitar Información</a>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <h2>Contáctenos</h2>
+            <div class="contacto-info">
+                <div class="contacto-card">
+                    <h4>📍 Dirección</h4>
+                    <p>Calle Principal #123<br>Bogotá, Colombia</p>
+                </div>
+                <div class="contacto-card">
+                    <h4>📞 Teléfono</h4>
+                    <p>(+57) 601 234 5678<br>Línea gratuita: 01-8000-123456</p>
+                </div>
+                <div class="contacto-card">
+                    <h4>📧 Email</h4>
+                    <p>info@institutoexcelencia.edu.co<br>admisiones@institutoexcelencia.edu.co</p>
+                </div>
+                <div class="contacto-card">
+                    <h4>🕐 Horario de Atención</h4>
+                    <p>Lunes a Viernes: 7:00 AM - 5:00 PM<br>Sábados: 8:00 AM - 12:00 PM</p>
+                </div>
+            </div>
+
+            <div class="contacto-form">
+                <h3 style="color: #667eea; margin-bottom: 1.5rem; text-align: center;">Envíanos un Mensaje</h3>
+                <form onsubmit="enviarFormulario(event)">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono">
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje *</label>
+                        <textarea id="mensaje" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Instituto Educativo Excelencia. Todos los derechos reservados.</p>
+        <p>Formando el futuro con excelencia educativa</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('active');
+        }
+
+        function enviarFormulario(e) {
+            e.preventDefault();
+            alert('¡Gracias por contactarnos! Nos pondremos en contacto contigo pronto.');
+            e.target.reset();
+        }
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('menu').classList.remove('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
